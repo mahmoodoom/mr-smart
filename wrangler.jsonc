@@ -1,0 +1,11 @@
+// The "sign" Worker: live.mrsmart.net, parent.mrsmart.net, file pages and the privacy/terms pages.
+// Cloudflare Workers Builds deploys this on every push to main. Secrets (LIVE_KEY) stay in Cloudflare;
+// routes and custom domains stay as set in the dashboard (none are listed here, so a deploy leaves them alone).
+{
+  "name": "sign",
+  "main": "worker.js",
+  "compatibility_date": "2025-09-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "keep_vars": true
+}
