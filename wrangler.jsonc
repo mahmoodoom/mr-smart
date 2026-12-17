@@ -7,5 +7,7 @@
   "compatibility_date": "2025-09-01",
   "workers_dev": false,
   "preview_urls": false,
-  "keep_vars": true
+  "keep_vars": true,
+  // WhatsApp chat media (photos, voice notes, files, videos), written by n8n "Alyaa · Chat log", read by live.mrsmart.net/m/<id> (Dec 18, 2026).
+  "r2_buckets": [{ "binding": "CHAT", "bucket_name": "mr-smart-chat" }]
 }
