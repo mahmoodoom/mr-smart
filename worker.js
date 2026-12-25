@@ -296,6 +296,26 @@ const PAGES = {
 };
 
 
+// The weather in Kuala Lumpur, hour by hour. Open data from MET Norway (CC BY 4.0, credited on the page).
+async function weather() {
+  try {
+    const r = await fetch('https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=3.139&lon=101.687', {
+      headers: { 'User-Agent': 'MrSmart/1.0 https://mrsmart.net' },
+      cf: { cacheTtl: 900, cacheEverything: true },
+    });
+    if (!r.ok) throw new Error('weather ' + r.status);
+    const j = await r.json();
+    const list = j.properties.timeseries.slice(0, 30).map((x) => ({
+      at: Date.parse(x.time),
+      t: x.data.instant.details.air_temperature,
+      s: (x.data.next_1_hours || x.data.next_6_hours || {}).summary?.symbol_code || 'cloudy',
+    }));
+    return Response.json(list, { headers: { 'Cache-Control': 'public, max-age=900' } });
+  } catch (e) {
+    return Response.json([], { status: 502, headers: { 'Cache-Control': 'no-store' } });
+  }
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -306,6 +326,7 @@ export default {
 
     // tryout.mrsmart.net/student, /parent, /super, /live: demos to try. No data behind them.
     if (host === 'tryout.mrsmart.net' || (host === 'parent.mrsmart.net' && /^\/tryout(\/|$)/.test(url.pathname))) {
+      if (/^(\/tryout)?\/weather$/.test(url.pathname)) return weather();
       const t = tryout(url.pathname);
       if (t) return html(shell({ lang: 'ar', mode: pickMode(request), title: t.title, css: OMR_CSS + t.css, body: t.body }), 200, NOIDX);
       return Response.redirect(url.origin + (host === 'tryout.mrsmart.net' ? '/' : '/tryout'), 302);
