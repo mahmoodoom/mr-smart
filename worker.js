@@ -324,7 +324,10 @@ export default {
 
     // Visits and taps from every page. Answers at once and saves after.
     if (url.pathname === '/_ms/t') {
-      if (request.method === 'POST') ctx.waitUntil(taps(request, env, host).catch(() => {}));
+      if (request.method === 'POST') {
+        const text = await request.text().catch(() => ''); // read before answering: the body closes with the answer
+        ctx.waitUntil(taps(request, env, host, text).catch(e => console.log('taps', String(e))));
+      }
       return new Response(null, { status: 204, headers: { 'Cache-Control': 'no-store' } });
     }
 
@@ -393,10 +396,8 @@ export default {
 
 // Private codes and ids never reach the taps table: /fdfvhqjg is saved as /:code. Who it is comes from the sign-in, never from the page.
 const TAP_PAGES = new Set(['', 'tryout', 'student', 'parent', 'super', 'live', 'sign', 'privacy', 'terms', 'n', 'f', 'last']);
-async function taps(request, env, host) {
-  if (Number(request.headers.get('content-length') || 0) > 20000) return;
-  const text = await request.text();
-  if (text.length > 20000) return;
+async function taps(request, env, host, text) {
+  if (!text || text.length > 20000) return;
   const b = JSON.parse(text);
   if (!Array.isArray(b.e) || !b.e.length) return;
   const h = String(b.h || '');
