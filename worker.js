@@ -1,4 +1,5 @@
 import { tryout } from './tryout.js';
+import { SOUNDS } from './sounds.js';
 // Mr. Smart's own addresses, served by this one Worker ("sign"):
 //   tryout.mrsmart.net              the student page, fully open, with a made-up student (tryout.js); also parent.mrsmart.net/tryout
 //   parent.mrsmart.net/sign?t=...   the parent's sign page (n8n: Alyaa · Sign)
@@ -1620,10 +1621,10 @@ document.getElementById('pkb').onclick=function(){var b=this;b.disabled=true;pkA
 
 // ---------- assets ----------
 
-const TYPES = { woff2: 'font/woff2', png: 'image/png' };
+const TYPES = { mp3: 'audio/mpeg', woff2: 'font/woff2', png: 'image/png' };
 
 function asset(name) {
-  const b = B64[name];
+  const b = B64[name] || SOUNDS[name];
   if (!b) return new Response('Not found', { status: 404 });
   const bin = Uint8Array.from(atob(b), (c) => c.charCodeAt(0));
   return new Response(bin, { headers: {
