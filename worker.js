@@ -1,4 +1,6 @@
+import { TRYOUT } from './tryout.js';
 // Mr. Smart's own addresses, served by this one Worker ("sign"):
+//   tryout.mrsmart.net              the parent and student pages, fully open, with a made-up family (tryout.js); also parent.mrsmart.net/tryout
 //   parent.mrsmart.net/sign?t=...   the parent's sign page (n8n: Alyaa · Sign)
 //   file.mrsmart.net/<code>         an invoice or receipt PDF, shown in the browser (n8n: Alyaa · File)
 //   mrsmart.net/privacy             Privacy Policy   (Arabic in Arab countries, English elsewhere)
@@ -301,6 +303,10 @@ export default {
 
     // Font and logo, for every page below.
     if (url.pathname.startsWith('/_ms/')) return asset(url.pathname.slice(5));
+
+    // tryout.mrsmart.net: the demo. No data behind it.
+    if (host === 'tryout.mrsmart.net' || (host === 'parent.mrsmart.net' && /^\/tryout\/?$/.test(url.pathname)))
+      return html(shell({ lang: 'ar', mode: pickMode(request), title: 'Mr. Smart Tryout', css: OMR_CSS + TRYOUT.css, body: TRYOUT.head + TRYOUT.body }), 200, NOIDX);
 
     // live.mrsmart.net: the owners' read-only view, behind Cloudflare Access.
     if (host === 'live.mrsmart.net') return live(request, env, url);
