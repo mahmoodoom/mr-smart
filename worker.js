@@ -1,4 +1,4 @@
-import { TRYOUT } from './tryout.js';
+import { tryout } from './tryout.js';
 // Mr. Smart's own addresses, served by this one Worker ("sign"):
 //   tryout.mrsmart.net              the student page, fully open, with a made-up student (tryout.js); also parent.mrsmart.net/tryout
 //   parent.mrsmart.net/sign?t=...   the parent's sign page (n8n: Alyaa · Sign)
@@ -304,9 +304,12 @@ export default {
     // Font and logo, for every page below.
     if (url.pathname.startsWith('/_ms/')) return asset(url.pathname.slice(5));
 
-    // tryout.mrsmart.net: the demo. No data behind it.
-    if (host === 'tryout.mrsmart.net' || (host === 'parent.mrsmart.net' && /^\/tryout\/?$/.test(url.pathname)))
-      return html(shell({ lang: 'ar', mode: pickMode(request), title: 'Mr. Smart Tryout', css: OMR_CSS + TRYOUT.css, body: TRYOUT.head + TRYOUT.body }), 200, NOIDX);
+    // tryout.mrsmart.net/student, /parent, /super, /live: demos to try. No data behind them.
+    if (host === 'tryout.mrsmart.net' || (host === 'parent.mrsmart.net' && /^\/tryout(\/|$)/.test(url.pathname))) {
+      const t = tryout(url.pathname);
+      if (t) return html(shell({ lang: 'ar', mode: pickMode(request), title: t.title, css: OMR_CSS + t.css, body: t.body }), 200, NOIDX);
+      return Response.redirect(url.origin + (host === 'tryout.mrsmart.net' ? '/' : '/tryout'), 302);
+    }
 
     // live.mrsmart.net: the owners' read-only view, behind Cloudflare Access.
     if (host === 'live.mrsmart.net') return live(request, env, url);
