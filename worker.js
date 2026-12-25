@@ -1,6 +1,6 @@
 import { TRYOUT } from './tryout.js';
 // Mr. Smart's own addresses, served by this one Worker ("sign"):
-//   tryout.mrsmart.net              the parent and student pages, fully open, with a made-up family (tryout.js); also parent.mrsmart.net/tryout
+//   tryout.mrsmart.net              the student page, fully open, with a made-up student (tryout.js); also parent.mrsmart.net/tryout
 //   parent.mrsmart.net/sign?t=...   the parent's sign page (n8n: Alyaa · Sign)
 //   file.mrsmart.net/<code>         an invoice or receipt PDF, shown in the browser (n8n: Alyaa · File)
 //   mrsmart.net/privacy             Privacy Policy   (Arabic in Arab countries, English elsewhere)
